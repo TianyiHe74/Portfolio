@@ -20,9 +20,7 @@ home: true
   <div class="project-gallery">
     <a class="gallery-project" href="automotive_can.html">
       <div class="project-visual visual-can">
-        <span class="visual-label">Controller PCB</span>
-        <div class="board-crop"><img src="assets/automotive-can/pcb-top.png" alt="KiCad render of the four-layer automotive controller board, shown horizontally." width="1568" height="1064"></div>
-        <span class="visual-caption">KiCad render · design artifact</span>
+        <img src="assets/automotive-can/assembled-car.jpg" alt="Assembled drive-by-wire car with the green controller board mounted above the Raspberry Pi." width="1280" height="960" loading="lazy">
       </div>
       <div class="gallery-copy">
         <p class="gallery-context">CMU 18-649 · Team project</p>
