@@ -1,0 +1,105 @@
+.case-sections :is(.receiver-comparison, .wireless-comparison) table {
+  width: 100%;
+}
+
+.case-sections :is(.receiver-comparison, .wireless-comparison) :is(th, td) {
+  vertical-align: top;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 780px) {
+  .air-quality-hero .hero-actions { flex-wrap: wrap; }
+
+  .case-sections :is(.receiver-comparison, .wireless-comparison) :is(th, td) {
+    padding: 10px 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+@media screen and (min-width: 781px) {
+  .case-hero--photo-first {
+    grid-template-areas: "heading photo" "description photo";
+    row-gap: 0;
+  }
+
+  .case-hero--photo-first > .case-heading {
+    grid-area: heading;
+    align-self: end;
+  }
+
+  .case-hero--photo-first > figure {
+    grid-area: photo;
+  }
+
+  .case-hero--photo-first > .case-description {
+    grid-area: description;
+    align-self: start;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  .case-hero--photo-first { row-gap: 20px; }
+  .case-hero--photo-first > figure { margin: 0; }
+  .case-hero--photo-first h1 { margin-bottom: 0; }
+}
+
+.gesture-matrix {
+  margin: 1.25rem 0 .75rem;
+  overflow-x: auto;
+}
+
+.gesture-matrix table {
+  width: 100%;
+  min-width: 18.5rem;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.gesture-matrix caption {
+  background: transparent;
+  padding: 0 0 .7rem;
+  font-size: .82rem;
+}
+
+.gesture-matrix th,
+.gesture-matrix td {
+  border: 1px solid var(--line);
+  padding: .45rem .15rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.gesture-matrix th {
+  color: var(--ink);
+  font-size: .73rem;
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 600;
+}
+
+.gesture-matrix th:first-child {
+  width: 5rem;
+  padding-left: .45rem;
+  text-align: left;
+}
+
+.gesture-matrix td { color: #67736d; }
+.gesture-matrix .hit { background: #c7decf; color: #173b2c; font-weight: 700; }
+.gesture-matrix .miss { background: #f3e2ce; color: #60452e; }
+
+@media (max-width: 1100px) {
+  .gesture-matrix thead th { vertical-align: bottom; }
+  .gesture-matrix thead th span {
+    display: inline-block;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .gesture-matrix th,
+  .gesture-matrix td { padding: .35rem 0; font-size: .72rem; }
+  .gesture-matrix th:first-child { width: 3.7rem; padding-left: .2rem; }
+}

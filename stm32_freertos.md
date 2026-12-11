@@ -8,12 +8,12 @@ description: "An STM32 motor position controller with quadrature encoder feedbac
 <section class="case-hero shell">
   <p class="eyebrow">CMU 18-349 / Introduction to Embedded Systems</p>
   <h1>STM32 firmware<br>&amp; motor control</h1>
-  <p class="case-intro">I built an STM32 board that turns a DC motor to a target angle. I could set the angle with two buttons and change the PID gains from a keypad while the controller was running.</p>
+  <p class="case-intro">I laid out and assembled an STM32 board and wrote its FreeRTOS firmware for DC motor position control. The controller uses quadrature encoder feedback. I could step the target angle with two buttons and tune the PID gains from the keypad while the motor was running.</p>
   <div class="tags"><span>STM32 / Cortex-M</span><span>C</span><span>FreeRTOS</span><span>PCB bring-up</span></div>
 </section>
 
 <section class="loop-section shell" aria-labelledby="loop-title">
-  <div class="loop-heading"><h2 id="loop-title">How the motor finds its target</h2></div>
+  <div class="loop-heading"><h2 id="loop-title">Encoder feedback and motor drive</h2></div>
   <div class="loop-explorer">
     <div class="loop-diagram"><img src="assets/stm32/control-study.svg" width="540" height="340" alt="An encoder feeds the measured shaft position back to the PID task. The task sets the motor’s PWM duty cycle and direction."></div>
     <div class="explorer-detail">
@@ -34,7 +34,7 @@ description: "An STM32 motor position controller with quadrature encoder feedbac
 </section>
 <section id="timing">
   <h2>Scheduling the control loop</h2>
-  <p>The motor controller used a 15 ms sample interval. I put keypad entry and LCD updates in a separate FreeRTOS task so they could run on a slower schedule.</p>
+  <p>I configured the PID task for a 15 ms sample interval. A separate FreeRTOS task handled keypad entry and LCD updates so the user interface could run on a slower schedule.</p>
   <div class="table-scroll"><table><caption>Tasks created in <code>lab6_main</code></caption><thead><tr><th scope="col">Task</th><th scope="col">Function</th><th scope="col">Configured interval</th></tr></thead><tbody>
     <tr><th scope="row"><code>PIDControl</code></th><td>Update motor drive from position error</td><td>15 ms sample time</td></tr>
     <tr><th scope="row"><code>pid</code></th><td>Read gains from the keypad and update the LCD</td><td>1,000 ms LCD refresh</td></tr>
@@ -45,12 +45,12 @@ description: "An STM32 motor position controller with quadrature encoder feedbac
   <details class="artifact"><summary>FreeRTOS task notes <span aria-hidden="true">+</span></summary><figure><img src="assets/stm32/rtos_task_breakdown.png" alt="Task notes for the motor controller, keypad and display, setpoint buttons, LED, and servo." loading="lazy"></figure></details>
 </section>
 <section id="tuning">
-  <h2>Changing the gains at the bench</h2>
+  <h2>Runtime PID tuning</h2>
   <p>The LCD prompted me for the proportional, integral, and derivative gains in turn. As I entered each value, the keypad task updated the shared gain inside a FreeRTOS critical section and displayed the new setting. I could then step the target angle and observe the motor’s response without reflashing the board.</p>
 </section>
 <section id="evidence">
-  <h2>Measuring timing and position response</h2>
-  <p>I returned the hardware kit without a step-response trace or a measurement of control-loop jitter. With the board back on the bench, I would log the setpoint, encoder position, and drive command over UART with a timestamp for each update. One setpoint change would show both how the shaft settled and how closely the task followed its 15 ms interval.</p>
+  <h2>Step response and timing jitter</h2>
+  <p>I did not measure the motor’s step response or control-loop jitter before returning the hardware kit. To characterize both, I would log timestamped setpoints, encoder positions, and drive commands over UART. A setpoint step would show how long the shaft took to settle. The intervals between updates would show how closely the task followed its configured 15 ms period.</p>
   <p>I would also try triggering the PID task from a periodic timer and limiting integral buildup while the PWM output is saturated.</p>
 </section>
 </div></div>

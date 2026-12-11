@@ -8,10 +8,10 @@ description: Timer-driven sampling, USB telemetry, and benchtop testing on PSoC 
 <section class="case-hero shell"><div>
   <p class="eyebrow">CMU Biorobotics Lab · June–December 2025</p>
   <h1>TeleLine<br>gas-flow sensing</h1>
-  <p class="case-intro">I worked on the timing of a gas-flow sensor prototype. We wanted to compare its readings with a reference flow meter, so I changed how the board scheduled each sample and recorded when it took the measurement.</p>
+  <p class="case-intro">I developed acquisition firmware for a gas-flow sensor prototype. To compare the prototype’s readings with a reference flow meter, I replaced software delay loops with timer-driven sampling and added device timestamps to the USB measurements.</p>
 </div></section>
 <section class="project-overview shell" aria-labelledby="sampling-title" id="section-1">
-  <div class="section-heading"><div><h2 id="sampling-title">Two sampling modes on the PSoC 5LP</h2></div><p>I replaced software-delay loops with hardware timers. I also added a mode that let the pressure sensor run on its own schedule.</p></div>
+  <div class="section-heading"><div><h2 id="sampling-title">Two sampling modes on the PSoC 5LP</h2></div><p>In synchronous mode, the sensors share a sampling schedule. FAST mode allows the differential-pressure sensor to sample more frequently than the BME sensor.</p></div>
   <div class="mode-grid">
     <div class="mode-card"><p class="eyebrow">SYNC mode · BME sampling rate</p><div class="rate-change"><span>~15 <small>Hz</small></span><span class="rate-arrow" aria-label="increased to">→</span><strong>21.7 <small>Hz</small></strong></div><p>Each sampling period now starts from a hardware timer.</p></div>
     <div class="mode-card mode-dark"><p class="eyebrow">FAST mode · independent sampling rates</p><div class="dual-rate"><div><strong>100 <small>Hz</small></strong><span>SDP differential pressure</span></div><div><strong>20.8 <small>Hz</small></strong><span>BME</span></div></div><p>Several pressure readings arrive between BME updates.</p></div>

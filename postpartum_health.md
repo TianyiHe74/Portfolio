@@ -1,11 +1,12 @@
 ---
 layout: portfolio
+project_stylesheet: project-evidence
 title: Environmental sensing for a home-health prototype
 description: How our Fourth Trimester Health prototype recorded indoor particle and gas readings from a Pico 2 W.
 ---
 
 <div class="shell"><a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a></div>
-<section class="case-hero shell"><div><p class="eyebrow">Fourth Trimester Health</p><h1>Environmental sensing<br>for home health</h1>
+<section class="case-hero shell air-quality-hero"><div><p class="eyebrow">Fourth Trimester Health</p><h1>Environmental sensing<br>for home health</h1>
 <p class="case-intro">Our team built a home-health prototype with several sensing stations. I worked on the hardware and firmware for indoor air measurements and wrote the Raspberry Pi receiver that stored the particle and gas readings.</p>
 <div class="tags"><span>Python</span><span>Pico 2 W</span><span>Raspberry Pi 5</span><span>Wi-Fi / HTTP</span><span>DynamoDB</span></div>
 <div class="hero-actions"><a class="button primary" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW/tree/tianyi_PMCO2_wifi_cloud">PM/gas implementation <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW">Team repository <span aria-hidden="true">↗</span></a></div></div></section>
@@ -13,12 +14,29 @@ description: How our Fourth Trimester Health prototype recorded indoor particle 
 <div class="case-body shell"><aside class="case-nav" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#section-1">The environmental station</a><a href="#section-2">Choosing the hardware</a><a href="#section-3">Receiving and storing readings</a><a href="#section-4">Interpreting a record</a><a href="#section-5">Parts, drivers and wiring</a></aside><div class="case-sections">
 <section id="section-1"><h2>The environmental station</h2>
 <p>The Pico 2 W reads two sensors. The PMSA003I reports airborne particle counts and mass concentrations. The MQ-135 responds to several gases. We used both to capture different changes in the air in a room. The larger system collected readings from several stations at a single Raspberry Pi 5.</p>
-<figure class="case-picture"><a href="assets/postpartum/architecture_overview.png" aria-label="Enlarge image: Early system diagram linking the sensing stations to a Raspberry Pi base station."><img src="assets/postpartum/architecture_overview.png" alt="Early system diagram linking the sensing stations to a Raspberry Pi base station." loading="lazy"></a><figcaption>Our early design called for MQTT and local buffering. The PM/gas node I worked on sends HTTP requests to Flask on the Pi. The team’s separate Enviro+ implementation uses MQTT.</figcaption></figure>
+<div class="table-scroll receiver-comparison"><table>
+  <caption>What changed at the Raspberry Pi base station</caption>
+  <thead><tr><th scope="col">Receiver</th><th scope="col">Early design</th><th scope="col">PM/gas prototype</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Incoming readings</th><td>Subscribe to MQTT messages</td><td>Accept HTTP requests in Flask</td></tr>
+    <tr><th scope="row">Local storage</th><td>Buffer incoming readings</td><td>Keep the latest value from each sensor in memory</td></tr>
+  </tbody>
+</table></div>
+<p>The team’s separate Enviro+ implementation uses MQTT. <a href="assets/postpartum/architecture_overview.png">See the original architecture drawing</a>.</p>
 </section>
 <section id="section-2"><h2>Choosing the hardware</h2>
 <p>The base station had to run a web server and a database client. The boards placed near the sensors only needed to read their inputs and send small messages over Wi-Fi. We compared cost, power, and available interfaces for those two jobs and used the Pi 5 at the base station and a Pico 2 W at the PM/gas node.</p>
-<figure class="case-picture"><a href="assets/postpartum/wireless_protocol_matrix.png" aria-label="Enlarge image: Team comparison of Bluetooth Low Energy, Wi-Fi, Zigbee and LoRa."><img src="assets/postpartum/wireless_protocol_matrix.png" alt="Team comparison of Bluetooth Low Energy, Wi-Fi, Zigbee and LoRa." loading="lazy"></a><figcaption>We rated Wi-Fi higher on bandwidth and Bluetooth Low Energy higher on energy efficiency. These were design estimates.</figcaption></figure>
-<p><a href="assets/postpartum/design_matrices.xlsx">Controller, sensor and wireless comparisons (Excel)</a></p></section>
+<div class="table-scroll wireless-comparison"><table>
+  <caption>Wireless options in our design notes · team estimates</caption>
+  <thead><tr><th scope="col">Protocol</th><th scope="col">Bandwidth</th><th scope="col">Energy efficient?</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Wi-Fi</th><td>High</td><td>No</td></tr>
+    <tr><th scope="row">Bluetooth LE</th><td>Moderate (2 Mbps)</td><td>Yes</td></tr>
+    <tr><th scope="row">Zigbee</th><td>250 kbps</td><td>Yes</td></tr>
+    <tr><th scope="row">LoRa</th><td>27 kbps</td><td>Yes</td></tr>
+  </tbody>
+</table></div>
+<p><a href="assets/postpartum/wireless_protocol_matrix.png">Full wireless design matrix</a> · <a href="assets/postpartum/design_matrices.xlsx">Controller, sensor and wireless comparisons (Excel)</a></p></section>
 <section id="section-3"><h2>Receiving and storing readings</h2>
 <p>My Flask receiver keeps the most recent reading from each sensor. Once both have reported, a periodic task writes their values to DynamoDB. Each record includes particle counts, concentrations, the gas-sensor reading and its calibration fields. The receiver converts numeric values into types DynamoDB accepts. The table groups records by <code>device_id</code> and sorts them by <code>timestamp</code>.</p>
 <p>If an upload fails, the receiver logs the failure. It has no persistent queue for retrying that record, so a network outage can leave a gap in the history.</p></section>

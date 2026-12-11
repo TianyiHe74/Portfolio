@@ -1,16 +1,21 @@
 ---
 layout: portfolio
+project_stylesheet: project-evidence
 title: Drive-by-wire over redundant CAN
 description: "A three-person CMU team built a drive-by-wire car with a Raspberry Pi and two STM32s. I designed the controller PCB and traced faults across its two CAN buses."
 ---
 
 <div class="shell"><a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a></div>
-<section class="case-hero shell can-hero">
-  <div><p class="eyebrow">CMU 18-649 / Fall 2026</p><h1>Drive-by-wire<br>over redundant CAN</h1><p class="case-intro">Our three-person team built a car that takes steering and throttle commands from a wheel and pedals. A Raspberry Pi sends those commands over two CAN buses to the front and rear STM32 controllers. I designed the four-layer controller PCB and worked on the firmware and fault tests.</p><div class="tags"><span>C / Zephyr</span><span>STM32F4</span><span>Raspberry Pi / Linux</span><span>Dual CAN</span><span>KiCad</span></div></div>
+<section class="case-hero shell can-hero case-hero--photo-first">
+  <div class="case-heading"><p class="eyebrow">CMU 18-649 / Fall 2026</p><h1>Drive-by-wire<br>over redundant CAN</h1></div>
   <figure class="case-picture can-car-photo">
     <a href="assets/automotive-can/assembled-car.jpg" aria-label="Open the photograph of the assembled vehicle"><img src="assets/automotive-can/assembled-car.jpg" width="1280" height="960" alt="The four-layer controller PCB mounted on standoffs above the Raspberry Pi on the four-wheel chassis."></a>
     <figcaption>The controller PCB sits above the Raspberry Pi on the chassis. <a href="#drive-demo">Watch the car drive ↓</a></figcaption>
   </figure>
+  <div class="case-description">
+    <p class="case-intro">Our three-person team built a drive-by-wire car with two CAN buses. A Raspberry Pi routes steering and pedal inputs to the front and rear STM32 controllers. I designed the four-layer controller PCB, co-developed the firmware, and traced how commands reached the controllers when individual CAN links were disconnected.</p>
+    <div class="tags"><span>C / Zephyr</span><span>STM32F4</span><span>Raspberry Pi / Linux</span><span>Dual CAN</span><span>KiCad</span></div>
+  </div>
 </section>
 
 <section class="project-overview shell" aria-labelledby="route-title">
@@ -21,7 +26,7 @@ description: "A three-person CMU team built a drive-by-wire car with a Raspberry
 <div class="case-body shell"><aside class="case-nav" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#contribution">Firmware integration</a><a href="#pcb">Controller PCB</a><a href="#diagnosis">Rear hazard lights</a><a href="#verification">Car and bench tests</a></aside><div class="case-sections">
 <section id="contribution">
   <h2>Tracing a wheel command across three nodes</h2>
-  <p>I co-developed the prototype firmware and kept the Pi configuration in step with the two STM32 Nucleo development boards. I turned the wheel, pressed the pedals, and disconnected individual CAN links. When a command disappeared, I traced how the firmware received, validated, and forwarded it, using the CAN capture to see which bus it actually reached. I used automated host tests to check protocol changes before we tried them on the bench.</p>
+  <p>I coordinated the firmware configurations on the Pi and both STM32 Nucleo development boards. During fault tests, I captured steering and pedal commands on both CAN buses as we disconnected individual links. If a controller missed a command, I compared the bus capture with the firmware’s receive, validation, and forwarding logic to locate the failure. Automated host tests let me check protocol changes independently of the car.</p>
   <p>As a team, we integrated Raft leader election, persistent replicated event logs, and clock synchronization over CAN. My teammates led the oscilloscope timing measurements and additional consensus tests.</p>
 </section>
 
@@ -34,8 +39,8 @@ description: "A three-person CMU team built a drive-by-wire car with a Raspberry
 </section>
 
 <section id="diagnosis">
-  <h2>Why did only the rear hazard lights flash?</h2>
-  <p>While we were setting up the two-link test, the rear hazard lights briefly flashed while the front blinkers stayed in their normal mode. I lined up both Nucleo logs with the Pi events and CAN captures. The rear node had entered its own error state. The two controllers were commanding different light patterns, so synchronizing their clocks could not make the lights match.</p>
+  <h2>Diagnosing the rear hazard lights</h2>
+  <p>During setup for the two-link test, the rear hazard lights briefly flashed while the front turn signals stayed in their normal mode. I compared both Nucleo logs with Pi events and CAN captures. Only the rear controller had entered its local error state. That explained why the outputs differed even with synchronized clocks.</p>
   <p>I kept the bench’s 100 ms stale-input timeout fixed while comparing when packets arrived with when the application processed them. We found that the Pi’s transmit buffers were filling on its connected bus. The firmware changes limited retries separately on each bus and logged each bus’s health. The host tests and firmware builds passed. We did not measure how long the rear stayed in its error state on the car after that change.</p>
 </section>
 

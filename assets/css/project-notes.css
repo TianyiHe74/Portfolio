@@ -1,0 +1,102 @@
+.project-note {
+  max-width: 720px;
+  padding-bottom: clamp(2.75rem, 6vw, 5rem);
+}
+
+.project-note header {
+  padding: clamp(2rem, 4vw, 3.25rem) 0 0;
+}
+
+.project-note h1 {
+  max-width: 18ch;
+  margin: .75rem 0 1.25rem;
+  font-size: clamp(2.75rem, 5.3vw, 4.6rem);
+}
+
+.project-note .note-intro {
+  max-width: 60ch;
+  font-size: clamp(1.04rem, 1.6vw, 1.22rem);
+  color: var(--ink);
+}
+
+.project-note section {
+  margin-top: clamp(1.85rem, 4vw, 2.65rem);
+}
+
+.project-note h2 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+}
+
+.project-note section p + p {
+  margin-top: .85rem;
+}
+
+.project-note section .note-access {
+  padding-top: .9rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: .86rem;
+}
+
+.scheduler-figure {
+  margin: 1.25rem 0;
+  padding: 1.1rem clamp(.75rem, 3vw, 1.8rem) 1.25rem;
+  background: var(--sage);
+}
+
+.scheduler-figure figcaption {
+  margin-bottom: 1.4rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.scheduler-events {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.scheduler-events > div {
+  flex: 1;
+}
+
+.scheduler-events > div:last-child {
+  text-align: right;
+}
+
+.scheduler-events code {
+  font-weight: 600;
+}
+
+.scheduler-events span {
+  display: block;
+  margin-top: .15rem;
+  font-size: .86rem;
+}
+
+.scheduler-interval {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-top: .65rem;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.scheduler-interval::before,
+.scheduler-interval::after {
+  content: "";
+  flex: 1;
+  height: 12px;
+  border-bottom: 1.5px solid var(--ink);
+  transform: translateY(-5px);
+}
+
+.scheduler-interval::before {
+  border-left: 1.5px solid var(--ink);
+}
+
+.scheduler-interval::after {
+  border-right: 1.5px solid var(--ink);
+}
