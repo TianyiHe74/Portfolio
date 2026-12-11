@@ -2,7 +2,7 @@
 layout: portfolio
 project_stylesheet: project-notes
 title: Medical-gas pipeline monitoring
-description: A sensor testbed and acquisition firmware for medical-gas pipeline research at CMU’s Biorobotics Lab with ESAB.
+description: Sensor evaluation, acquisition firmware, and PCB design for a hospital medical-gas monitoring prototype at CMU’s Biorobotics Lab with ESAB.
 ---
 
 <article class="shell project-note research-note">
@@ -10,16 +10,16 @@ description: A sensor testbed and acquisition firmware for medical-gas pipeline 
   <header id="project-goal">
     <p class="eyebrow">CMU Biorobotics Lab × ESAB</p>
     <h1>Medical-gas pipeline monitoring</h1>
-    <p class="note-intro">Our team is investigating whether measurements along a hospital’s medical-gas pipeline can help staff identify a supply problem. I designed and assembled the testbed we used to evaluate candidate sensors.</p>
+    <p class="note-intro">Our team is investigating whether measurements along a hospital’s medical-gas pipeline can help staff identify supply problems. I designed and assembled the testbed we used to compare candidate sensors.</p>
   </header>
   <div id="research-scope">
     <section id="section-1">
       <h2>Sensor firmware and PCB design</h2>
-      <p>I worked full time at CMU’s Biorobotics Lab from May through August 2026 and continued on the academic project with ESAB. We defined what the board needed to measure and how to pass those readings on. I wrote C firmware to read the sensors and send their measurements, contributed to the PCB design, and helped bring up the board.</p>
+      <p>I worked full time at CMU’s Biorobotics Lab from May through August 2026 and continued the project with ESAB afterward. Our team defined which measurements the board needed and how it would report them. I wrote the C firmware to acquire and transmit those measurements, contributed to the PCB design, and helped bring up the board.</p>
     </section>
     <section id="section-2">
-      <h2>Testing candidate sensors</h2>
-      <p>I compared candidate components, ordered parts, and evaluated sensors on the testbed. I kept the measurements with our design notes so we could revisit why we chose a component as the prototype changed.</p>
+      <h2>Evaluating sensors on the testbed</h2>
+      <p>I compared candidate components and ordered sensors for bench testing. I documented the test results alongside our reasons for selecting a part so we could revisit the decision as the prototype changed.</p>
       <p class="note-access" id="section-3">The firmware, schematics, detailed test results, and partner documents are confidential.</p>
     </section>
   </div>

@@ -2,32 +2,32 @@
 layout: portfolio
 project_stylesheet: project-evidence
 title: Environmental sensing for a home-health prototype
-description: How our Fourth Trimester Health prototype recorded indoor particle and gas readings from a Pico 2 W.
+description: Indoor air sensing for the Fourth Trimester Health prototype, with a Pico 2 W sensor node and a Raspberry Pi 5 receiver.
 ---
 
 <div class="shell"><a class="back-link" href="index.html#projects"><span aria-hidden="true">←</span> All projects</a></div>
 <section class="case-hero shell air-quality-hero"><div><p class="eyebrow">Fourth Trimester Health</p><h1>Environmental sensing<br>for home health</h1>
-<p class="case-intro">Our team built a home-health prototype with several sensing stations. I worked on the hardware and firmware for indoor air measurements and wrote the Raspberry Pi receiver that stored the particle and gas readings.</p>
+<p class="case-intro">Our team developed a home-health prototype with several sensing stations. I worked on the sensor hardware and firmware for indoor air monitoring and wrote the Raspberry Pi receiver that pairs particulate and gas readings for upload to DynamoDB.</p>
 <div class="tags"><span>Python</span><span>Pico 2 W</span><span>Raspberry Pi 5</span><span>Wi-Fi / HTTP</span><span>DynamoDB</span></div>
-<div class="hero-actions"><a class="button primary" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW/tree/tianyi_PMCO2_wifi_cloud">PM/gas implementation <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW">Team repository <span aria-hidden="true">↗</span></a></div></div></section>
+<div class="hero-actions"><a class="button primary" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW/tree/tianyi_PMCO2_wifi_cloud">Sensor and receiver code <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/CMU-RPCS-2025/Environmental_HW_FW">Team repository <span aria-hidden="true">↗</span></a></div></div></section>
 <section class="project-overview shell" aria-labelledby="environment-path"><div class="section-heading"><div><h2 id="environment-path">From a sensor reading to a database record</h2></div></div><div class="data-flow"><div><span class="eyebrow">Sensor node</span><h3>Pico 2 W</h3><p>PMSA003I + MQ-135</p></div><span aria-hidden="true">→</span><div><span class="eyebrow">Wi-Fi / HTTP</span><h3>Raspberry Pi 5</h3><p>Flask receiver</p></div><span aria-hidden="true">→</span><div><span class="eyebrow">Periodic upload</span><h3>DynamoDB</h3><p>Timestamped records</p></div></div></section>
-<div class="case-body shell"><aside class="case-nav" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#section-1">The environmental station</a><a href="#section-2">Choosing the hardware</a><a href="#section-3">Receiving and storing readings</a><a href="#section-4">Interpreting a record</a><a href="#section-5">Parts, drivers and wiring</a></aside><div class="case-sections">
-<section id="section-1"><h2>The environmental station</h2>
-<p>The Pico 2 W reads two sensors. The PMSA003I reports airborne particle counts and mass concentrations. The MQ-135 responds to several gases. We used both to capture different changes in the air in a room. The larger system collected readings from several stations at a single Raspberry Pi 5.</p>
+<div class="case-body shell"><aside class="case-nav" aria-label="On this page"><p class="eyebrow">On this page</p><a href="#section-1">Sensor node and base station</a><a href="#section-2">Hardware and wireless selection</a><a href="#section-3">Receiving and storing readings</a><a href="#section-4">Interpreting a record</a><a href="#section-5">Parts, drivers, and wiring</a></aside><div class="case-sections">
+<section id="section-1"><h2>Sensor node and base station</h2>
+<p>The Pico 2 W reads particle counts and mass concentrations from a PMSA003I and samples the output of an MQ-135 gas sensor. It sends both sets of readings to the team’s Raspberry Pi 5 base station over Wi-Fi.</p>
 <div class="table-scroll receiver-comparison"><table>
-  <caption>What changed at the Raspberry Pi base station</caption>
-  <thead><tr><th scope="col">Receiver</th><th scope="col">Early design</th><th scope="col">PM/gas prototype</th></tr></thead>
+  <caption>Base-station design and implementation</caption>
+  <thead><tr><th scope="col">Function</th><th scope="col">Early design</th><th scope="col">PM/gas prototype</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Incoming readings</th><td>Subscribe to MQTT messages</td><td>Accept HTTP requests in Flask</td></tr>
-    <tr><th scope="row">Local storage</th><td>Buffer incoming readings</td><td>Keep the latest value from each sensor in memory</td></tr>
+    <tr><th scope="row">Incoming readings</th><td>MQTT subscription</td><td>HTTP requests to a Flask endpoint</td></tr>
+    <tr><th scope="row">Local storage</th><td>Buffer of incoming readings</td><td>Latest reading from each sensor, held in memory</td></tr>
   </tbody>
 </table></div>
 <p>The team’s separate Enviro+ implementation uses MQTT. <a href="assets/postpartum/architecture_overview.png">See the original architecture drawing</a>.</p>
 </section>
-<section id="section-2"><h2>Choosing the hardware</h2>
-<p>The base station had to run a web server and a database client. The boards placed near the sensors only needed to read their inputs and send small messages over Wi-Fi. We compared cost, power, and available interfaces for those two jobs and used the Pi 5 at the base station and a Pico 2 W at the PM/gas node.</p>
+<section id="section-2"><h2>Hardware and wireless selection</h2>
+<p>We selected the two boards for different workloads. The base station needed to run a web server and a database client. The sensor node needed interfaces for both sensors and a wireless link for short messages. We compared cost, power requirements, and available interfaces before choosing the Pi 5 for the receiver and the Pico 2 W for the sensor node.</p>
 <div class="table-scroll wireless-comparison"><table>
-  <caption>Wireless options in our design notes · team estimates</caption>
+  <caption>Our estimates of bandwidth and energy efficiency during protocol selection</caption>
   <thead><tr><th scope="col">Protocol</th><th scope="col">Bandwidth</th><th scope="col">Energy efficient?</th></tr></thead>
   <tbody>
     <tr><th scope="row">Wi-Fi</th><td>High</td><td>No</td></tr>
@@ -38,21 +38,21 @@ description: How our Fourth Trimester Health prototype recorded indoor particle 
 </table></div>
 <p><a href="assets/postpartum/wireless_protocol_matrix.png">Full wireless design matrix</a> · <a href="assets/postpartum/design_matrices.xlsx">Controller, sensor and wireless comparisons (Excel)</a></p></section>
 <section id="section-3"><h2>Receiving and storing readings</h2>
-<p>My Flask receiver keeps the most recent reading from each sensor. Once both have reported, a periodic task writes their values to DynamoDB. Each record includes particle counts, concentrations, the gas-sensor reading and its calibration fields. The receiver converts numeric values into types DynamoDB accepts. The table groups records by <code>device_id</code> and sorts them by <code>timestamp</code>.</p>
-<p>If an upload fails, the receiver logs the failure. It has no persistent queue for retrying that record, so a network outage can leave a gap in the history.</p></section>
+<p>I wrote a Flask endpoint that updates the latest reading from each sensor. Once both sensors have reported, a background task periodically combines their values into a DynamoDB record. The receiver converts the numeric fields to Python <code>Decimal</code> values, including particle counts, mass concentrations, and gas-sensor calibration fields. The table uses <code>device_id</code> as its partition key and <code>timestamp</code> as its sort key.</p>
+<p>The receiver logs failed uploads, but it has no persistent retry queue. An outage can therefore leave a gap in the stored readings.</p></section>
 <section id="section-4"><h2>Interpreting a record</h2>
-<p>The two sensors update independently. If a new particle count arrives while the gas reading is still the same, the next database record pairs a new value with an older one. Its single timestamp therefore cannot tell us whether two changes happened at the same instant.</p>
-<p>The MQ-135’s response is also affected by more than one gas. We did not validate it against a reference CO₂ instrument or evaluate the prototype for clinical use.</p></section>
-<section id="section-5"><h2>Parts, drivers and wiring</h2>
-<details class="artifact"><summary>Hardware comparisons and workbooks<span aria-hidden="true">+</span></summary><div class="artifact-content">
+<p>The receiver assigns one timestamp when it prepares the combined record. The sensors update independently, so a new particle count can appear alongside a gas reading from an earlier sample. As a result, successive records can contain the same gas sample under different timestamps.</p>
+<p>The MQ-135 responds to several gases, so a change in its output cannot identify which gas changed. We did not validate the sensor against a reference CO₂ instrument or evaluate the prototype for clinical use.</p></section>
+<section id="section-5"><h2>Parts, drivers, and wiring</h2>
+<details class="artifact"><summary>Parts budget, drivers, and sensor comparisons<span aria-hidden="true">+</span></summary><div class="artifact-content">
 <h3>Parts budget</h3>
-<figure class="case-picture"><a href="assets/postpartum/procurement_list.png" aria-label="Enlarge image: Excerpt from the team’s component procurement list."><img src="assets/postpartum/procurement_list.png" alt="Excerpt from the team’s component procurement list." loading="lazy"></a><figcaption>Our budget listed one Raspberry Pi 5 at $120 and two Pico 2 W boards at $7 each.</figcaption></figure>
+<figure class="case-picture"><a href="assets/postpartum/procurement_list.png" aria-label="Enlarge the parts budget"><img src="assets/postpartum/procurement_list.png" alt="Team budget listing components, quantities, and unit prices." loading="lazy"></a><figcaption>We budgeted $120 for one Raspberry Pi 5 and $7 each for two Pico 2 W boards.</figcaption></figure>
 <p><a href="assets/postpartum/procurement_list.xlsx">Procurement workbook</a></p>
 <h3>Sensor drivers</h3>
-<figure class="case-picture"><a href="assets/postpartum/software_libraries.png" aria-label="Enlarge image: Software inventory pairing sensor drivers with their target boards."><img src="assets/postpartum/software_libraries.png" alt="Software inventory pairing sensor drivers with their target boards." loading="lazy"></a><figcaption>We tracked the particulate-sensor libraries for CircuitPython and Arduino separately so the board and driver could be selected together.</figcaption></figure>
+<figure class="case-picture"><a href="assets/postpartum/software_libraries.png" aria-label="Enlarge the sensor driver inventory"><img src="assets/postpartum/software_libraries.png" alt="Software inventory pairing sensor libraries with their target platforms." loading="lazy"></a><figcaption>We compared CircuitPython and Arduino libraries for the particulate sensor when evaluating controller options.</figcaption></figure>
 <p><a href="assets/postpartum/software_libraries.xlsx">Software inventory workbook</a></p>
 <h3>Gas sensor comparison</h3>
-<figure class="case-picture"><a href="assets/postpartum/air_quality_sensor_matrix.png" aria-label="Enlarge image: Comparison of six MQ gas sensors and the substances they respond to."><img src="assets/postpartum/air_quality_sensor_matrix.png" alt="Comparison of six MQ gas sensors and the substances they respond to." loading="lazy"></a><figcaption>None of the six MQ sensors we compared measures particulate matter. We used the PMSA003I for that reading.</figcaption></figure>
+<figure class="case-picture"><a href="assets/postpartum/air_quality_sensor_matrix.png" aria-label="Enlarge the gas sensor comparison"><img src="assets/postpartum/air_quality_sensor_matrix.png" alt="Comparison of six MQ sensor models and the substances each detects." loading="lazy"></a><figcaption>We compared six MQ sensors by the gases each responds to. For particulate measurements, we used a separate optical sensor, the PMSA003I.</figcaption></figure>
 </div></details>
 <p><a href="assets/postpartum/pico_wiring_pm_mq135.drawio">Pico wiring diagram (draw.io)</a> · <a href="assets/postpartum/topology_mqtt.drawio">Early MQTT system diagram (draw.io)</a></p></section>
 </div></div>
